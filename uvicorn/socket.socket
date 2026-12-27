@@ -1,0 +1,7 @@
+python -m pip install uvicorn-worker
+pip install fastapi
+pip install uvicorn
+$ uvicorn main:app --reload --port 5000
+$ uvicorn main:app --workers 4
+$ uvicorn main:app --port 5000 --ssl-keyfile=./key.pem --ssl-certfile=./cert.pem
+$ gunicorn --keyfile=./key.pem --certfile=./cert.pem -k uvicorn.workers.UvicornWorker main:app
